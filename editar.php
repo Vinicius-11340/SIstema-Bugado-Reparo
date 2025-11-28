@@ -15,8 +15,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nome = $_POST['nome'];
     $cpf = $_POST['cpf'];
 
+if (empty(trim($nome))) {
+    echo "<script>alert('O campo Nome não pode estar em branco.'); window.history.back();</script>";
+    exit;
+  }
 
-    $sql_update = "UPDATE clientes SET nome = '$cpf', cpf = '$nome' WHERE id = $id";
+  // Validação do CPF: apenas números
+    if (!preg_match('/^\d{11}$/', $cpf)) {
+      echo "<script>alert('O campo CPF deve conter exatamente 11 dígitos numéricos sem caracteres especiais como ponto, vírgula e traço.'); window.history.back();</script>";
+      exit;
+    }
+    $sql_update = "UPDATE clientes SET nome = '$nome', cpf = '$cpf' WHERE id = $id";
     mysqli_query($conn, $sql_update);
 
     header('Location: index.php');
